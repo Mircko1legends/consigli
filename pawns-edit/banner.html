@@ -1,0 +1,70 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@300;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;height:500px;overflow:hidden;background:#05070b;font-family:Inter,sans-serif}
+.wrap{position:relative;width:1500px;height:500px;background:
+ radial-gradient(ellipse 600px 400px at 78% 55%,rgba(90,160,220,.22),transparent 70%),
+ radial-gradient(ellipse 500px 300px at 15% 40%,rgba(140,20,30,.18),transparent 70%),
+ linear-gradient(180deg,#070a10,#04060a)}
+svg{position:absolute;inset:0}
+.title{position:absolute;left:110px;top:120px}
+.title h1{font-family:Cinzel,serif;font-weight:900;font-size:150px;letter-spacing:22px;color:#e8f1fa;line-height:1;
+ text-shadow:0 0 30px rgba(120,190,255,.35),6px 0 0 rgba(170,20,35,.55),-4px 0 0 rgba(80,170,255,.45)}
+.title .sub{display:flex;align-items:center;gap:22px;margin-top:18px}
+.title .sub span{font-family:Cinzel,serif;font-size:40px;letter-spacing:30px;color:#9cc3e6}
+.title .sub i{display:block;height:2px;width:140px;background:linear-gradient(90deg,#b0182a,transparent)}
+.tag{position:absolute;left:116px;bottom:62px;font-weight:300;font-size:19px;letter-spacing:3.5px;color:#7f93a8;text-transform:uppercase}
+.tag b{color:#d23a4a;font-weight:500}
+</style></head><body><div class="wrap">
+<svg viewBox="0 0 1500 500">
+ <defs>
+  <linearGradient id="pawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe9f5"/><stop offset=".55" stop-color="#6f8fae"/><stop offset="1" stop-color="#1b2633"/></linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+  <mask id="m"><rect width="1500" height="500" fill="url(#fade)"/></mask>
+  <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <!-- perspective chessboard -->
+ <g mask="url(#m)" opacity=".55" id="board"></g>
+ <!-- puppet strings -->
+ <g stroke="#c9dcef" stroke-width="1.2" opacity=".7">
+  <line x1="1130" y1="0" x2="1130" y2="148"/>
+  <line x1="1085" y1="0" x2="1098" y2="210"/>
+  <line x1="1175" y1="0" x2="1162" y2="210"/>
+ </g>
+ <!-- hand control bar -->
+ <rect x="1060" y="-6" width="140" height="14" rx="3" fill="#2a3a4c"/>
+ <!-- main pawn -->
+ <g transform="translate(1130,0)">
+  <ellipse cx="0" cy="430" rx="120" ry="18" fill="#7fb6e6" opacity=".25" filter="url(#glow)"/>
+  <circle cx="0" cy="190" r="44" fill="url(#pawn)"/>
+  <path d="M-30 228 Q0 240 30 228 L40 250 L-40 250 Z" fill="url(#pawn)"/>
+  <path d="M-34 250 Q-38 330 -70 380 L70 380 Q38 330 34 250 Z" fill="url(#pawn)"/>
+  <path d="M-95 380 L95 380 Q110 395 105 415 L-105 415 Q-110 395 -95 380 Z" fill="url(#pawn)"/>
+  <rect x="-115" y="415" width="230" height="18" rx="4" fill="#243243"/>
+  <!-- crack -->
+  <path d="M10 160 L-4 190 L12 205 L-6 240 L8 275 L-10 320" stroke="#05070b" stroke-width="3" fill="none"/>
+  <path d="M10 160 L-4 190 L12 205 L-6 240 L8 275 L-10 320" stroke="#d23a4a" stroke-width="1" fill="none" opacity=".8"/>
+ </g>
+ <!-- background pawns -->
+ <g fill="#0f1620" stroke="#2c3e52" stroke-width="1.5">
+  <g transform="translate(945,210) scale(.55)"><circle cx="0" cy="190" r="44"/><path d="M-34 236 Q-38 330 -70 380 L70 380 Q38 330 34 236 Z"/><path d="M-95 380 L95 380 L105 415 L-105 415 Z"/></g>
+  <g transform="translate(1350,215) scale(.55)"><circle cx="0" cy="190" r="44"/><path d="M-34 236 Q-38 330 -70 380 L70 380 Q38 330 34 236 Z"/><path d="M-95 380 L95 380 L105 415 L-105 415 Z"/></g>
+ </g>
+ <!-- ice particles -->
+ <g fill="#bfe0ff" id="dust"></g>
+</svg>
+<div class="title"><h1>PAWNS</h1><div class="sub"><i></i><span>EDIT</span></div></div>
+<div class="tag">everyone is a <b>pawn</b> &nbsp;·&nbsp; cold minds · anime edits</div>
+</div>
+<script>
+const b=document.getElementById('board'),ns='http://www.w3.org/2000/svg';
+const hy=300,vx=1130,rows=8,cols=16;
+const Y=i=>hy+(500-hy)*Math.pow(i/rows,1.6);
+for(let r=0;r<rows;r++)for(let c=-cols/2;c<cols/2;c++){
+ const y1=Y(r),y2=Y(r+1),s1=(y1-hy)/(500-hy),s2=(y2-hy)/(500-hy),w=260;
+ const p=document.createElementNS(ns,'polygon');
+ p.setAttribute('points',`${vx+c*w*s1},${y1} ${vx+(c+1)*w*s1},${y1} ${vx+(c+1)*w*s2},${y2} ${vx+c*w*s2},${y2}`);
+ p.setAttribute('fill',(r+c)%2?'#1c2a3a':'#080c12');p.setAttribute('stroke','#2a3c50');p.setAttribute('stroke-width','.5');b.appendChild(p);}
+const d=document.getElementById('dust');let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+for(let i=0;i<90;i++){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',600+rnd()*900);c.setAttribute('cy',rnd()*500);c.setAttribute('r',rnd()*1.8+.3);c.setAttribute('opacity',rnd()*.6+.1);d.appendChild(c);}
+</script></body></html>
